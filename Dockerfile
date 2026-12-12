@@ -33,7 +33,7 @@ RUN dnf clean all && dnf install -y \
         rpm-build \
         rpm-sign
 
-FROM opensuse/tumbleweed@sha256:9450579ce8e65d72792a6348e46ee88d6bdb449a2322e54b68132a1ceefce94b AS microos
+FROM opensuse/tumbleweed@sha256:80802ae573f467324ac7513b274399aa2a47af76ce8b6591e56d0204525a4d48 AS microos
 RUN zypper install -y \
         container-selinux \
         findutils \
