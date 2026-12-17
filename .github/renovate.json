@@ -1,6 +1,7 @@
 {
   "extends": [
-    "github>rancher/renovate-config#release"
+    "github>rancher/renovate-config#release",
+    "github>rancher/renovate-config//automerge#release"
   ],
   "baseBranchPatterns": [
     "main"
@@ -13,19 +14,31 @@
   "packageRules": [
     {
       "description": "Distro version bumps are done manually, together with their policy and e2e changes.",
-      "matchManagers": ["dockerfile"],
-      "matchUpdateTypes": ["major", "minor", "patch"],
+      "matchManagers": [
+        "dockerfile"
+      ],
+      "matchUpdateTypes": [
+        "major",
+        "minor",
+        "patch"
+      ],
       "enabled": false
     },
     {
       "description": "Group build image digest updates into a single PR.",
-      "matchManagers": ["dockerfile"],
-      "matchUpdateTypes": ["digest"],
+      "matchManagers": [
+        "dockerfile"
+      ],
+      "matchUpdateTypes": [
+        "digest"
+      ],
       "groupName": "build images",
       "groupSlug": "build-images"
     },
     {
-      "matchManagers": ["github-actions"],
+      "matchManagers": [
+        "github-actions"
+      ],
       "groupName": "GitHub Actions",
       "groupSlug": "github-actions"
     }
