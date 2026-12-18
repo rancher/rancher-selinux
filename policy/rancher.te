@@ -3,6 +3,7 @@ policy_module(rancher, 1.0.0)
 gen_require(`
     type container_file_t, container_log_t, container_var_lib_t;
     type kubernetes_file_t, syslogd_var_run_t, var_log_t;
+    type container_runtime_t, var_t;
     class dir { open read search watch };
     class file { getattr map open read watch };
     class lnk_file { getattr read };
@@ -40,6 +41,11 @@ allow rke_logreader_t syslogd_var_run_t:file { getattr map open read };
 allow rke_logreader_t var_log_t:dir { read watch };
 allow rke_logreader_t var_log_t:file { getattr map open read watch };
 allow rke_logreader_t self:tcp_socket listen;
+
+# HostTailer (logging-operator) stores Fluent Bit position DBs in the
+# fixed hostPath /var/pos. When the container runtime creates that
+# directory, label it container_file_t so rke_logreader_t can write to it.
+type_transition container_runtime_t var_t:dir container_file_t "pos";
 
 ############################################################################
 # type: prom_node_exporter_t                                               #
