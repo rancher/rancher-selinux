@@ -31,8 +31,8 @@
 
 %if "%{distro}" == "sle"
 %global dist_suffix sle
-%global selinux_policyver 20250627+git398.8dcc9d038-160000.1.1
-%global container_policyver 2.239.0-160000.3.1
+%global selinux_policyver 20230511+git32.d19008bdb-150500.3.32.1
+%global container_policyver 2.236.0-150500.3.9.1
 %global suse 1
 %endif
 
